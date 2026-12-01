@@ -98,7 +98,7 @@
 
   /* ---------------- Tillstånd ---------------- */
   var PER_RUNDA = 4;
-  var S = { skärm: "start", runda: 1, stjärnor: 0, byggda: 0, uppg: [], idx: 0, ifyllda: [], vald: 0, fel: 0 };
+  var S = { skärm: "start", runda: 1, stjärnor: 0, byggda: 0, uppg: [], idx: 0, felfria: 0, ifyllda: [], vald: 0, fel: 0 };
 
   function aktuell() { return S.uppg[S.idx]; }
   function nästaTom() {
@@ -247,6 +247,7 @@
   function klarmolekyl() {
     var m = aktuell();
     S.byggda++; S.stjärnor++;
+    if (S.fel === 0) S.felfria++;
     ritaStjärnor();
     document.getElementById("fraga").className = "fraga";
     document.getElementById("fraga").textContent = "Klart!";
@@ -254,7 +255,6 @@
     kottenByt("firar");
     ljud(660, 0.12); setTimeout(function () { ljud(880, 0.16); }, 120); setTimeout(function () { ljud(1100, 0.2); }, 260);
     säg(m.namn + ". " + formelText(m.formel) + ".");
-    spår("round_done", Math.round(100 * (S.idx + 1) / S.uppg.length));
     setTimeout(function () {
       if (S.skärm !== "spel") return;
       if (S.idx < S.uppg.length - 1) { S.idx++; nollställ(); ritaMolekyl(); nästaLedtråd(); }
@@ -279,7 +279,7 @@
 
   function rundaKlar() {
     S.skärm = "överlägg";
-    spår("round_done", 100);
+    spår("round_done", Math.round(100 * S.felfria / S.uppg.length));
     säg("Rundan är klar. " + S.byggda + " molekyler byggda.");
     visaOverlay(S.byggda >= S.uppg.length ? "firar" : "hejar", "Rundan är klar!",
       S.byggda + " molekyler byggda och " + S.stjärnor + " stjärnor totalt.",
@@ -306,7 +306,7 @@
 
   function startaRunda(runda) {
     runda = Math.min(3, Math.max(1, runda));
-    S.runda = runda; S.skärm = "spel"; S.idx = 0; S.byggda = 0;
+    S.runda = runda; S.skärm = "spel"; S.idx = 0; S.byggda = 0; S.felfria = 0;
     S.uppg = väljUppgifter(runda);
     document.getElementById("startskarm").hidden = true;
     document.getElementById("spel").hidden = false;
