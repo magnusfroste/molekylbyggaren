@@ -149,3 +149,8 @@ h1,h2,p{margin:0}
 @media (prefers-reduced-motion:reduce){
   .atom.ny,.atom-knapp.fel{animation:none}
 }
+
+/* Voice credit on the start screen (Skolappar's standard): small, muted, bottom right */
+.rost-kredit{font-size:11px;opacity:.55;text-align:right;align-self:stretch;width:100%;margin:6px 0 0;line-height:1.3}
+.rost-kredit a{color:inherit;text-decoration:none}
+@media (max-width:600px){.rost-kredit{font-size:10px}}
