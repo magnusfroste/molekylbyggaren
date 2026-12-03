@@ -159,3 +159,6 @@ h1,h2,p{margin:0}
 .hud #kotten-hud,.hud .kotten-hud,.hud #kotten,.hud #kotten-hud-plats{display:none}
 .hud{padding-left:calc(88px + env(safe-area-inset-left))}
 @media (max-width:480px){.hud-titel{display:none}}
+
+/* Åk 7–9: ingen Kotten-figur */
+#kotten,.kotten-hud,#ov-bild{display:none}
