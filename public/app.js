@@ -239,18 +239,29 @@
     document.getElementById("kottentext").textContent = m.namn + " – " + formelText(m.formel) + ". " + m.fakta;
     kottenByt("firar");
     ljud(660, 0.12); setTimeout(function () { ljud(880, 0.16); }, 120); setTimeout(function () { ljud(1100, 0.2); }, 260);
-    säg(m.namn + ". " + formelText(m.formel) + ".");
-    setTimeout(function () {
-      if (S.skärm !== "spel") return;
-      if (S.idx < S.uppg.length - 1) { S.idx++; nollställ(); ritaMolekyl(); nästaLedtråd(); }
-      else rundaKlar();
-    }, 1900);
+    säg("Klart! " + m.namn + ". " + formelText(m.formel) + ".");
+    säg(m.fakta);
+    visaNasta();
+  }
+
+  /* Nästa: rösten får läsa klart raden om ämnet tills eleven trycker. Ingen klocka går vidare. */
+  function visaNasta() {
+    document.getElementById("nastarad").hidden = false;
+    document.getElementById("nasta").scrollIntoView({ block: "nearest" });
+  }
+
+  function nästaMolekyl() {
+    if (S.skärm !== "spel" || !aktuell() || nästaTom() >= 0) return;
+    if (window.__rostStopp) window.__rostStopp();
+    if (S.idx < S.uppg.length - 1) { S.idx++; nollställ(); ritaMolekyl(); nästaLedtråd(); }
+    else rundaKlar();
   }
 
   function nollställ() {
     var m = aktuell();
     S.ifyllda = m.atomer.map(function () { return false; });
     S.vald = 0; S.fel = 0;
+    document.getElementById("nastarad").hidden = true;
     document.getElementById("fraga").className = "fraga";
     document.getElementById("fraga").textContent = "Fyll den blinkande platsen med rätt atom.";
   }
@@ -258,7 +269,9 @@
   function nästaLedtråd() {
     var m = aktuell();
     document.getElementById("rundtext").textContent = "Molekyl " + (S.idx + 1) + " av " + S.uppg.length;
-    document.getElementById("kottentext").textContent = "Läs formeln: " + formelText(m.formel) + ". Tryck på rätt grundämne i lådan.";
+    var text = "Läs formeln: " + formelText(m.formel) + ". Tryck på rätt grundämne i lådan.";
+    document.getElementById("kottentext").textContent = text;
+    säg(text);
     kottenByt("glad");
   }
 
@@ -296,12 +309,12 @@
     document.getElementById("startskarm").hidden = true;
     document.getElementById("spel").hidden = false;
     document.getElementById("overlay").hidden = true;
+    säg(runda === 1 ? "Bygg molekylen. Läs formeln och tryck på rätt grundämne." : "Nu blir molekylerna större. Läs formeln noga.");
     nollställ(); ritaMolekyl(); nästaLedtråd();
     document.getElementById("rundtext").textContent = "Molekyl 1 av " + S.uppg.length;
     ritaStjärnor();
     spår("round_start");
     spår("level", runda);
-    säg(runda === 1 ? "Bygg molekylen. Läs formeln och tryck på rätt grundämne." : "Nu blir molekylerna större. Läs formeln noga.");
   }
 
   function kottenByt() {}
@@ -322,11 +335,13 @@
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); väljPlats(Number(g.dataset.i)); }
     });
     document.getElementById("spela").addEventListener("click", function () { ljud(600, 0.1); startaRunda(1); });
+    document.getElementById("nasta").addEventListener("click", nästaMolekyl);
     document.getElementById("hjalp").addEventListener("click", function () {
       if (S.skärm !== "spel") return;
       var m = aktuell();
-      document.getElementById("kottentext").textContent =
-        "Tryck på en atom i lådan. Den sätter sig på den blinkande platsen om den passar. " + m.namn + " består av " + sammansättningText(m) + ".";
+      var tips = "Tryck på en atom i lådan. Den sätter sig på den blinkande platsen om den passar. " + m.namn + " består av " + sammansättningText(m) + ".";
+      document.getElementById("kottentext").textContent = tips;
+      säg(tips);
       spår("hint"); kottenByt("tanker");
     });
     document.getElementById("ljud").addEventListener("click", function () {
@@ -349,7 +364,7 @@
     window.__game = {
       S: S, MOLEKYLER: MOLEKYLER, räkna: räkna,
       startaRunda: startaRunda, väljPlats: väljPlats, tryckElement: tryckElement,
-      nästaTom: nästaTom, ritaMolekyl: ritaMolekyl
+      nästaTom: nästaTom, ritaMolekyl: ritaMolekyl, nästaMolekyl: nästaMolekyl
     };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

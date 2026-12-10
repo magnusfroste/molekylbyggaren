@@ -65,5 +65,19 @@ window.__ROST = {
  "Rundan är klar. 2 molekyler byggda.": "58b81ca994",
  "Rundan är klar. 3 molekyler byggda.": "27043bc924",
  "Rundan är klar. 4 molekyler byggda.": "7f40b47390",
- "Rundan är klar. 5 molekyler byggda.": "0eaadf2109"
+ "Rundan är klar. 5 molekyler byggda.": "0eaadf2109",
+ "Klart!": "be24ac6e0d",
+ "Läs formeln: H₂. Tryck på rätt grundämne i lådan.": "d262a486ff",
+ "Läs formeln: O₂. Tryck på rätt grundämne i lådan.": "725a0d9292",
+ "Läs formeln: N₂. Tryck på rätt grundämne i lådan.": "6183977fc7",
+ "Läs formeln: HCl. Tryck på rätt grundämne i lådan.": "f53b8d3918",
+ "Läs formeln: H₂O. Tryck på rätt grundämne i lådan.": "ded3ae3ee9",
+ "Läs formeln: NH₃. Tryck på rätt grundämne i lådan.": "4c2294be11",
+ "Läs formeln: CH₄. Tryck på rätt grundämne i lådan.": "8daeb74421",
+ "Läs formeln: CO₂. Tryck på rätt grundämne i lådan.": "c10dcefd76",
+ "Läs formeln: C₂H₆. Tryck på rätt grundämne i lådan.": "f11c7ce875",
+ "Läs formeln: C₂H₄. Tryck på rätt grundämne i lådan.": "d022ed5109",
+ "Läs formeln: C₂H₂. Tryck på rätt grundämne i lådan.": "d96bec6b68",
+ "Läs formeln: CH₃OH. Tryck på rätt grundämne i lådan.": "07a75aaf0a",
+ "Läs formeln: C₂H₅OH. Tryck på rätt grundämne i lådan.": "a26fe1a944"
 };
